@@ -1,0 +1,27 @@
+#include <Arduino.h>
+#define ANALOG_PIN A1
+
+// put function declarations here:
+
+void setup() {
+  // put your setup code here, to run once:
+  Serial.begin(115200);
+  pinMode(ANALOG_PIN, INPUT);
+  Serial.println("ESP32 Voltage Reading Initialized");
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  int analogValue = analogRead(ANALOG_PIN);
+
+  float voltage = analogValue * (3.3 / 4095.0);
+
+  Serial.print("Analog Value: ");
+  Serial.print(analogValue);
+  Serial.print(" Voltage: ");
+  Serial.println(voltage,3);
+
+  delay(500);
+}
+
+// put function definitions here:
